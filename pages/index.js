@@ -4,24 +4,19 @@ import Todo from "../components/Todo.js";
 import FormValidator from "../components/FormValidator.js";
  import Section from "../components/Section.js";
 
-const newTodoValidator = new FormValidator(validationConfig, addTodoForm);
-newTodoValidator.enableValidation();
+
 const addTodoButton = document.querySelector(".button_action_add");
 const addTodoPopup = document.querySelector("#add-todo-popup");
 const addTodoForm = addTodoPopup.querySelector(".popup__form");
+const newTodoValidator = new FormValidator(validationConfig, addTodoForm);
+newTodoValidator.enableValidation();
 const addTodoCloseBtn = addTodoPopup.querySelector(".popup__close");
-const todosList = document.querySelector(".todos__list");
 
 const section = new Section({
-   items:[], //pass initials todos
-   renderer:() => {},
-   //Generate a new todo item
-   //Add it to the todos list
-   // Refer to the foreach loop in this file
-  containerSelector: ".todos__list"
+   items: initialTodos,
+   renderer:(item) => generateTodo(item),
+   containerSelector: ".todos__list"
 });
-// call section instance renderItems method
-
 
 const openModal = (modal) => {
   modal.classList.add("popup_visible");
@@ -39,8 +34,10 @@ const generateTodo = (data) => {
 
 const renderTodo = (item) => {
   const todo = generateTodo(item);
-  todosList.append(todo);
+  section.addItem(todo);
 };
+
+section.renderItems();
 
 addTodoButton.addEventListener("click", () => {
   openModal(addTodoPopup);
@@ -61,12 +58,7 @@ addTodoForm.addEventListener("submit", (evt) => {
   const id = uuidv4();
   const values = { name, date, id };
 
-  renderTodo(values); //Use addItem method instead
+  renderTodo(values);
   newTodoValidator.resetValidation();
   closeModal(addTodoPopup);
 });
-
-// initialTodos.forEach((item) => {
-//   const todo = generateTodo(item); 
-//   renderTodo(item); //Use addItem method instead
-// });

@@ -6,11 +6,12 @@ this._container = document.querySelector(containerSelector);
  } 
  renderItems() {
     this._items.forEach((item) => {
-        //call renderer - pass the item as an argument
-})
+    const element = this._renderer(item);
+    this.addItem(element);
+});
 }
 addItem(element) {
-    //add the element to the container
+   this._container.append(element);
 }
 }
 
