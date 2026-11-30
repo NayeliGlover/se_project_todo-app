@@ -3,6 +3,7 @@ import { initialTodos, validationConfig } from "../utils/constants.js";
 import Todo from "../components/Todo.js";
 import FormValidator from "../components/FormValidator.js";
  import Section from "../components/Section.js";
+import PopupWithForm from "../components/PopupWithForm.js";
 
 
 const addTodoButton = document.querySelector(".button_action_add");
@@ -10,21 +11,19 @@ const addTodoPopup = document.querySelector("#add-todo-popup");
 const addTodoForm = addTodoPopup.querySelector(".popup__form");
 const newTodoValidator = new FormValidator(validationConfig, addTodoForm);
 newTodoValidator.enableValidation();
-const addTodoCloseBtn = addTodoPopup.querySelector(".popup__close");
-
 const section = new Section({
    items: initialTodos,
    renderer:(item) => generateTodo(item),
    containerSelector: ".todos__list"
 });
+const addTodoPopupInstance = new PopupWithForm({
+  
+  popupSelector: "#add-todo-popup",
+  handleFormSubmit: (values) => {},
+});
 
-const openModal = (modal) => {
-  modal.classList.add("popup_visible");
-};
 
-const closeModal = (modal) => {
-  modal.classList.remove("popup_visible");
-};
+addTodoPopupInstance.setEventListeners();
 
 const generateTodo = (data) => {
   const todoItem = new Todo(data, "#todo-template");
@@ -40,11 +39,7 @@ const renderTodo = (item) => {
 section.renderItems();
 
 addTodoButton.addEventListener("click", () => {
-  openModal(addTodoPopup);
-});
-
-addTodoCloseBtn.addEventListener("click", () => {
-  closeModal(addTodoPopup);
+  addTodoPopupInstance.open();
 });
 
 addTodoForm.addEventListener("submit", (evt) => {
@@ -60,5 +55,5 @@ addTodoForm.addEventListener("submit", (evt) => {
 
   renderTodo(values);
   newTodoValidator.resetValidation();
-  closeModal(addTodoPopup);
+  addTodoPopupInstance.close();
 });
