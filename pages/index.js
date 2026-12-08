@@ -7,19 +7,11 @@ import PopupWithForm from "../components/PopupWithForm.js";
 import TodoCounter from "../components/TodoCounter.js";
 
 const addTodoButton = document.querySelector(".button_action_add");
-const addTodoPopup = document.querySelector("#add-todo-popup");
-const addTodoForm = addTodoPopup.querySelector(".popup__form");
+const addTodoForm = document.forms["add-todo-form"];
 const newTodoValidator = new FormValidator(validationConfig, addTodoForm);
-
 const todoCounter = new TodoCounter(initialTodos, ".counter__text");
 
 newTodoValidator.enableValidation();
-
-const section = new Section({
-  items: initialTodos,
-  renderer: (item) => generateTodo(item),
-  containerSelector: ".todos__list",
-});
 
 const addTodoPopupInstance = new PopupWithForm(
   "#add-todo-popup",
@@ -33,6 +25,12 @@ const addTodoPopupInstance = new PopupWithForm(
     addTodoPopupInstance.close();
   },
 );
+
+const section = new Section({
+  items: initialTodos,
+  renderer: (item) => generateTodo(item),
+  containerSelector: ".todos__list",
+});
 
 addTodoPopupInstance.setEventListeners();
 

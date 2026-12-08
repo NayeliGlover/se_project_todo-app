@@ -7,6 +7,7 @@ class PopupWithForm extends Popup {
     this._popupForm = this._popupElement.querySelector(".popup__form");
     this._inputList = this._popupForm.querySelectorAll(".popup__input");
   }
+
   _getInputValues() {
     const values = {};
     this._inputList.forEach((input) => {
